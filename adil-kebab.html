@@ -1,0 +1,411 @@
+<!DOCTYPE html>
+<html lang="cs">
+<head>
+  <meta charset="UTF-8"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Adil Kebab — Perské Bistro</title>
+  <link href="https://fonts.googleapis.com/css2?family=Oswald:wght@400;500;600;700&family=Inter:wght@300;400;500&display=swap" rel="stylesheet"/>
+  <style>
+    *, *::before, *::after { margin: 0; padding: 0; box-sizing: border-box; }
+    :root {
+      --bg: #5c0a0a;
+      --bg2: #4a0808;
+      --bg3: #3d0606;
+      --gold: #d4a017;
+      --gold2: #e8b830;
+      --gold-light: #f5d060;
+      --text: #fff8e8;
+      --muted: #d4b890;
+      --border: rgba(212,160,23,0.3);
+    }
+    html { scroll-behavior: smooth; }
+    body { background: var(--bg); color: var(--text); font-family: 'Inter', sans-serif; font-weight: 300; overflow-x: hidden; }
+
+    /* NAV */
+    nav { position: fixed; top: 0; left: 0; right: 0; z-index: 100; display: flex; justify-content: space-between; align-items: center; padding: 18px 60px; background: rgba(61,6,6,0.97); border-bottom: 1px solid var(--border); backdrop-filter: blur(8px); }
+    .nav-logo { font-family: 'Oswald', sans-serif; font-size: 1.5rem; letter-spacing: 0.15em; color: var(--gold); font-weight: 700; text-transform: uppercase; }
+    .nav-links { display: flex; gap: 36px; list-style: none; }
+    .nav-links a { color: var(--text); text-decoration: none; font-size: 0.72rem; letter-spacing: 0.18em; text-transform: uppercase; font-weight: 500; opacity: 0.8; transition: opacity 0.3s, color 0.3s; }
+    .nav-links a:hover { opacity: 1; color: var(--gold); }
+
+    /* HERO */
+    .hero { min-height: 100vh; display: flex; flex-direction: column; justify-content: center; align-items: center; text-align: center; position: relative; padding: 140px 40px 80px; overflow: hidden; }
+    .hero-bg { position: absolute; inset: 0; background: radial-gradient(ellipse 70% 60% at 50% 50%, rgba(212,160,23,0.1) 0%, transparent 70%), var(--bg); }
+    .hero-ornament { font-size: 0.7rem; letter-spacing: 0.6em; color: var(--gold); opacity: 0.6; margin-bottom: 20px; text-transform: uppercase; animation: fadeUp 0.8s 0.1s ease forwards; opacity: 0; position: relative; }
+    .hero-tag { font-size: 0.65rem; letter-spacing: 0.45em; text-transform: uppercase; color: var(--gold); margin-bottom: 24px; animation: fadeUp 0.8s 0.3s ease forwards; opacity: 0; position: relative; font-weight: 500; }
+    .hero-title { font-family: 'Oswald', sans-serif; font-size: clamp(4rem, 12vw, 10rem); font-weight: 700; line-height: 0.9; letter-spacing: 0.08em; text-transform: uppercase; color: var(--gold); margin-bottom: 8px; animation: fadeUp 0.8s 0.5s ease forwards; opacity: 0; position: relative; }
+    .hero-title .white { color: var(--text); }
+    .hero-subtitle { font-family: 'Oswald', sans-serif; font-size: clamp(1.2rem, 3vw, 2rem); letter-spacing: 0.2em; color: var(--muted); margin-bottom: 20px; font-weight: 400; text-transform: uppercase; animation: fadeUp 0.8s 0.7s ease forwards; opacity: 0; position: relative; }
+    .hero-desc { font-size: 0.9rem; color: var(--muted); max-width: 460px; line-height: 1.8; margin-bottom: 44px; animation: fadeUp 0.8s 0.8s ease forwards; opacity: 0; position: relative; font-style: italic; }
+    .hero-divider { display: flex; align-items: center; gap: 20px; margin-bottom: 44px; animation: fadeUp 0.8s 0.9s ease forwards; opacity: 0; position: relative; }
+    .hero-divider span { width: 60px; height: 1px; background: var(--gold); opacity: 0.5; }
+    .hero-divider i { color: var(--gold); font-size: 1rem; font-style: normal; }
+    .hero-cta { display: flex; gap: 14px; flex-wrap: wrap; justify-content: center; animation: fadeUp 0.8s 1.1s ease forwards; opacity: 0; position: relative; }
+    .btn-primary { padding: 15px 44px; background: var(--gold); color: var(--bg3); text-decoration: none; font-family: 'Oswald', sans-serif; font-size: 0.85rem; letter-spacing: 0.2em; text-transform: uppercase; font-weight: 600; transition: background 0.3s, transform 0.2s; border: none; cursor: pointer; }
+    .btn-primary:hover { background: var(--gold2); transform: translateY(-2px); }
+    .btn-ghost { padding: 15px 44px; border: 1.5px solid var(--gold); color: var(--gold); text-decoration: none; font-family: 'Oswald', sans-serif; font-size: 0.85rem; letter-spacing: 0.2em; text-transform: uppercase; font-weight: 600; transition: all 0.3s; }
+    .btn-ghost:hover { background: rgba(212,160,23,0.15); }
+
+    .hero-badge { position: absolute; right: 60px; bottom: 60px; width: 110px; height: 110px; border-radius: 50%; border: 2px solid var(--gold); display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 2px; animation: fadeUp 0.8s 1.3s ease forwards; opacity: 0; background: rgba(212,160,23,0.1); }
+    .hero-badge-num { font-family: 'Oswald', sans-serif; font-size: 2.4rem; color: var(--gold); line-height: 1; font-weight: 700; }
+    .hero-badge-text { font-size: 0.48rem; letter-spacing: 0.18em; text-transform: uppercase; color: var(--muted); text-align: center; }
+
+    .scroll-hint { position: absolute; bottom: 36px; left: 50%; transform: translateX(-50%); display: flex; flex-direction: column; align-items: center; gap: 8px; animation: fadeUp 0.8s 1.5s ease forwards; opacity: 0; }
+    .scroll-hint span { font-size: 0.5rem; letter-spacing: 0.3em; text-transform: uppercase; color: var(--muted); opacity: 0.6; }
+    .scroll-dot { width: 1px; height: 36px; background: linear-gradient(to bottom, var(--gold), transparent); animation: scrollPulse 2s infinite; }
+
+    /* STRIP */
+    .strip { background: var(--bg3); border-top: 1px solid var(--border); border-bottom: 1px solid var(--border); padding: 28px 40px; display: flex; justify-content: center; gap: 60px; flex-wrap: wrap; }
+    .strip-item { display: flex; flex-direction: column; align-items: center; gap: 6px; text-align: center; }
+    .strip-num { font-family: 'Oswald', sans-serif; font-size: 2rem; font-weight: 700; color: var(--gold); line-height: 1; }
+    .strip-label { font-size: 0.55rem; letter-spacing: 0.22em; text-transform: uppercase; color: var(--muted); opacity: 0.8; }
+
+    /* MENU */
+    .menu-section { padding: 100px 80px; max-width: 1200px; margin: 0 auto; text-align: center; }
+    .section-tag { font-size: 0.6rem; letter-spacing: 0.42em; text-transform: uppercase; color: var(--gold); margin-bottom: 12px; font-weight: 500; }
+    .section-title { font-family: 'Oswald', sans-serif; font-size: clamp(2.5rem, 6vw, 5rem); letter-spacing: 0.08em; line-height: 1; color: var(--gold); font-weight: 700; text-transform: uppercase; margin-bottom: 48px; }
+
+    /* SHOW MENU BTN */
+    .show-menu-btn { display: inline-flex; align-items: center; justify-content: center; gap: 14px; padding: 16px 56px; background: var(--gold); color: var(--bg3); font-family: 'Oswald', sans-serif; font-size: 1.1rem; letter-spacing: 0.2em; text-transform: uppercase; font-weight: 600; border: none; cursor: pointer; transition: background 0.3s, transform 0.2s; }
+    .show-menu-btn:hover { background: var(--gold2); transform: translateY(-2px); }
+    .show-menu-btn .arrow { transition: transform 0.3s; font-size: 1rem; display: inline-block; }
+
+    .menu-content { display: none; margin-top: 56px; text-align: left; }
+    .menu-content.visible { display: block; animation: fadeIn 0.5s ease; }
+
+    .menu-category { margin-bottom: 52px; }
+    .cat-label { font-family: 'Oswald', sans-serif; font-size: 1rem; letter-spacing: 0.25em; color: var(--gold); margin-bottom: 16px; padding-bottom: 12px; border-bottom: 1px solid var(--border); display: flex; align-items: center; gap: 12px; font-weight: 600; text-transform: uppercase; }
+    .cat-icon { font-size: 1.1rem; }
+
+    .menu-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 2px; }
+    .menu-item { padding: 20px 26px; background: var(--bg2); border: 1px solid rgba(212,160,23,0.1); transition: all 0.3s; }
+    .menu-item:hover { background: var(--bg3); border-color: rgba(212,160,23,0.35); }
+    .menu-row { display: flex; justify-content: space-between; align-items: baseline; gap: 12px; margin-bottom: 6px; }
+    .menu-name { font-family: 'Oswald', sans-serif; font-size: 1.05rem; font-weight: 500; color: var(--text); letter-spacing: 0.04em; }
+    .menu-price { font-family: 'Oswald', sans-serif; font-size: 1.05rem; color: var(--gold); white-space: nowrap; font-weight: 600; }
+    .menu-desc { font-size: 0.69rem; color: var(--muted); line-height: 1.6; opacity: 0.85; }
+    .menu-sizes { display: flex; gap: 10px; margin-top: 8px; flex-wrap: wrap; }
+    .size-badge { font-family: 'Oswald', sans-serif; font-size: 0.72rem; color: var(--gold); background: rgba(212,160,23,0.12); border: 1px solid rgba(212,160,23,0.3); padding: 3px 10px; letter-spacing: 0.05em; }
+
+    .extras-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 2px; }
+    .extra-item { padding: 14px 22px; background: var(--bg2); border: 1px solid rgba(212,160,23,0.1); display: flex; justify-content: space-between; align-items: center; font-size: 0.85rem; transition: all 0.3s; }
+    .extra-item:hover { background: var(--bg3); border-color: rgba(212,160,23,0.35); }
+    .extra-name { font-weight: 400; color: var(--text); }
+    .extra-price { font-family: 'Oswald', sans-serif; color: var(--gold); font-weight: 600; }
+
+    /* INFO */
+    .info { padding: 100px 80px; background: var(--bg2); border-top: 1px solid var(--border); }
+    .info-inner { max-width: 1200px; margin: 0 auto; display: grid; grid-template-columns: 1fr 1fr; gap: 80px; }
+    .info-block h3 { font-family: 'Oswald', sans-serif; font-size: 1rem; letter-spacing: 0.28em; color: var(--gold); margin-bottom: 28px; font-weight: 600; text-transform: uppercase; }
+    .hours-row { display: flex; justify-content: space-between; padding: 12px 0; border-bottom: 1px solid rgba(212,160,23,0.12); font-size: 0.82rem; }
+    .hours-row:last-child { border-bottom: none; }
+    .hours-day { color: var(--muted); }
+    .closed { color: rgba(212,160,23,0.5); }
+    .contact-line { display: flex; align-items: center; gap: 14px; padding: 14px 0; border-bottom: 1px solid rgba(212,160,23,0.12); font-size: 0.82rem; color: var(--text); text-decoration: none; transition: color 0.3s; }
+    .contact-line:hover { color: var(--gold); }
+    .contact-line:last-child { border-bottom: none; }
+    .contact-icon { width: 32px; height: 32px; border: 1px solid var(--border); display: flex; align-items: center; justify-content: center; flex-shrink: 0; background: rgba(212,160,23,0.08); }
+
+    footer { padding: 36px 80px; background: var(--bg3); border-top: 1px solid var(--border); display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 16px; }
+    .footer-logo { font-family: 'Oswald', sans-serif; font-size: 1.2rem; letter-spacing: 0.15em; color: var(--gold); font-weight: 700; text-transform: uppercase; }
+    .footer-copy { font-size: 0.6rem; letter-spacing: 0.15em; color: var(--muted); text-transform: uppercase; opacity: 0.7; }
+
+    @keyframes fadeUp { from { opacity: 0; transform: translateY(20px); } to { opacity: 1; transform: translateY(0); } }
+    @keyframes fadeIn { from { opacity: 0; } to { opacity: 1; } }
+    @keyframes scrollPulse { 0%, 100% { opacity: 0.3; } 50% { opacity: 1; } }
+
+    @media (max-width: 768px) {
+      nav { padding: 14px 20px; }
+      .nav-links { display: none; }
+      .hero { padding: 110px 24px 80px; }
+      .hero-badge { right: 16px; bottom: 36px; width: 88px; height: 88px; }
+      .menu-section { padding: 70px 20px; }
+      .info { padding: 70px 20px; }
+      .info-inner { grid-template-columns: 1fr; gap: 48px; }
+      footer { padding: 28px 20px; flex-direction: column; text-align: center; }
+      .strip { gap: 36px; padding: 24px 20px; }
+    }
+  </style>
+</head>
+<body>
+
+  <nav>
+    <div class="nav-logo">Adil Kebab</div>
+    <ul class="nav-links">
+      <li><a href="#menu">Menu</a></li>
+      <li><a href="#info">Kontakt</a></li>
+      <li><a href="tel:777444681">777 444 681</a></li>
+    </ul>
+  </nav>
+
+  <section class="hero">
+    <div class="hero-bg"></div>
+    <div class="hero-ornament">· · · Perské bistro · · ·</div>
+    <p class="hero-tag">Mendlovo nám. 22/13 · Brno-střed</p>
+    <h1 class="hero-title"><span class="white">Adil</span><br>Kebab</h1>
+    <p class="hero-subtitle">Perské bistro</p>
+    <p class="hero-desc">Pravý kebab s perskou duší — čerstvé ingredience, bohaté porce a autentická chuť Persie.</p>
+    <div class="hero-divider">
+      <span></span><i>✦</i><span></span>
+    </div>
+    <div class="hero-cta">
+      <a href="#menu" class="btn-primary">Zobrazit menu</a>
+      <a href="tel:777444681" class="btn-ghost">777 444 681</a>
+    </div>
+    <div class="hero-badge">
+      <div class="hero-badge-num">4.6</div>
+      <div class="hero-badge-text">Google<br>84 recenzí</div>
+    </div>
+    <div class="scroll-hint">
+      <div class="scroll-dot"></div>
+      <span>Scroll</span>
+    </div>
+  </section>
+
+  <div class="strip">
+    <div class="strip-item"><span class="strip-num">4.6</span><span class="strip-label">Hodnocení Google</span></div>
+    <div class="strip-item"><span class="strip-num">84</span><span class="strip-label">Spokojených hostů</span></div>
+    <div class="strip-item"><span class="strip-num">Po–Pá</span><span class="strip-label">10:00 – 20:00</span></div>
+    <div class="strip-item"><span class="strip-num">∞</span><span class="strip-label">Chuti Persie</span></div>
+  </div>
+
+  <section class="menu-section" id="menu">
+    <p class="section-tag">Co nabízíme</p>
+    <h2 class="section-title">Naše menu</h2>
+
+    <button class="show-menu-btn" onclick="toggleMenu(this)">
+      🌯 Zobrazit menu <span class="arrow">▼</span>
+    </button>
+
+    <div class="menu-content">
+
+      <!-- TURECKÝ CHLÉB DÖNER -->
+      <div class="menu-category">
+        <div class="cat-label"><span class="cat-icon">🫓</span>Turecký chléb Döner</div>
+        <div class="menu-grid">
+          <div class="menu-item">
+            <div class="menu-row"><span class="menu-name">Döner klasik</span></div>
+            <p class="menu-desc">Mix maso, salát, zelí, omáčka</p>
+            <div class="menu-sizes"><span class="size-badge">Malý: 210 Kč</span></div>
+          </div>
+          <div class="menu-item">
+            <div class="menu-row"><span class="menu-name">Döner se sýrem</span></div>
+            <p class="menu-desc">Mix maso, salát, zelí, ovčí sýr, omáčka</p>
+            <div class="menu-sizes"><span class="size-badge">Malý: 225 Kč</span></div>
+          </div>
+          <div class="menu-item">
+            <div class="menu-row"><span class="menu-name">Mega Döner extra maso</span></div>
+            <p class="menu-desc">Extra porce masa, salát, zelí, omáčka</p>
+            <div class="menu-sizes"><span class="size-badge">Malý: 235 Kč</span></div>
+          </div>
+          <div class="menu-item">
+            <div class="menu-row"><span class="menu-name">Döner s hranolkami</span></div>
+            <p class="menu-desc">Mix masa, salát, zelí, ananas, omáčka, hranolky</p>
+            <div class="menu-sizes"><span class="size-badge">Malý: 220 Kč</span><span class="size-badge">Velký: 230 Kč</span></div>
+          </div>
+          <div class="menu-item">
+            <div class="menu-row"><span class="menu-name">Döner adil se sýrem</span></div>
+            <p class="menu-desc">Extra porce masa, ovčí sýr, omáčka</p>
+            <div class="menu-sizes"><span class="size-badge">Malý: 250 Kč</span></div>
+          </div>
+        </div>
+      </div>
+
+      <!-- TORTILLA DURUM -->
+      <div class="menu-category">
+        <div class="cat-label"><span class="cat-icon">🌯</span>Tortilla Durum</div>
+        <div class="menu-grid">
+          <div class="menu-item">
+            <div class="menu-row"><span class="menu-name">Durum klasik</span></div>
+            <p class="menu-desc">Mix maso, salát, zelí, omáčka</p>
+            <div class="menu-sizes"><span class="size-badge">220 Kč</span></div>
+          </div>
+          <div class="menu-item">
+            <div class="menu-row"><span class="menu-name">Durum se sýrem</span></div>
+            <p class="menu-desc">Mix masa, zelí, ovčí sýr, omáčka</p>
+            <div class="menu-sizes"><span class="size-badge">235 Kč</span></div>
+          </div>
+          <div class="menu-item">
+            <div class="menu-row"><span class="menu-name">Durum hawaii s ananasem</span></div>
+            <p class="menu-desc">Mix masa, salát, zelí, ananas, omáčka</p>
+            <div class="menu-sizes"><span class="size-badge">235 Kč</span></div>
+          </div>
+          <div class="menu-item">
+            <div class="menu-row"><span class="menu-name">Durum strips</span></div>
+            <p class="menu-desc">5ks kuřecí stripsy, salát, zelí, omáčka</p>
+            <div class="menu-sizes"><span class="size-badge">220 Kč</span></div>
+          </div>
+          <div class="menu-item">
+            <div class="menu-row"><span class="menu-name">Mega durum extra maso</span></div>
+            <p class="menu-desc">Extra porce mix masa, salát, zelí, omáčka</p>
+            <div class="menu-sizes"><span class="size-badge">250 Kč</span></div>
+          </div>
+          <div class="menu-item">
+            <div class="menu-row"><span class="menu-name">Durum adil se sýrem</span></div>
+            <p class="menu-desc">Extra porce mix masa, ovčí sýr, omáčka</p>
+            <div class="menu-sizes"><span class="size-badge">260 Kč</span></div>
+          </div>
+          <div class="menu-item">
+            <div class="menu-row"><span class="menu-name">Durum s hranolkami</span></div>
+            <p class="menu-desc">Mix masa, ovčí sýr, salát, zelí, omáčka</p>
+            <div class="menu-sizes"><span class="size-badge">260 Kč</span></div>
+          </div>
+        </div>
+      </div>
+
+      <!-- KEBAB NA TALÍŘI -->
+      <div class="menu-category">
+        <div class="cat-label"><span class="cat-icon">🍽️</span>Kebab na talíři</div>
+        <div class="menu-grid">
+          <div class="menu-item">
+            <div class="menu-row"><span class="menu-name">Talíř klasik</span></div>
+            <p class="menu-desc">Mix maso, salát, zelí, omáčka, turecký chléb</p>
+            <div class="menu-sizes"><span class="size-badge">Malý: 200 Kč</span><span class="size-badge">Velký: 250 Kč</span></div>
+          </div>
+          <div class="menu-item">
+            <div class="menu-row"><span class="menu-name">Talíř se sýrem</span></div>
+            <p class="menu-desc">Mix maso, salát, zelí, ovčí sýr, omáčka, turecký chléb</p>
+            <div class="menu-sizes"><span class="size-badge">Malý: 240 Kč</span><span class="size-badge">Velký: 265 Kč</span></div>
+          </div>
+          <div class="menu-item">
+            <div class="menu-row"><span class="menu-name">Talíř s hranolkami</span></div>
+            <p class="menu-desc">Mix maso, salát, zelí, omáčka, hranolky</p>
+            <div class="menu-sizes"><span class="size-badge">Malý: 240 Kč</span><span class="size-badge">Velký: 270 Kč</span></div>
+          </div>
+          <div class="menu-item">
+            <div class="menu-row"><span class="menu-name">Talíř adil se sýrem</span></div>
+            <p class="menu-desc">Extra porce mix masa, ovčí sýr, omáčka, turecký chléb</p>
+            <div class="menu-sizes"><span class="size-badge">Malý: 250 Kč</span><span class="size-badge">Velký: 280 Kč</span></div>
+          </div>
+          <div class="menu-item">
+            <div class="menu-row"><span class="menu-name">Talíř speciál</span></div>
+            <p class="menu-desc">Salát, zelí, olivy, feferonky, ovčí sýr, omáčka, turecký chléb</p>
+            <div class="menu-sizes"><span class="size-badge">Malý: 250 Kč</span><span class="size-badge">Velký: 280 Kč</span></div>
+          </div>
+          <div class="menu-item">
+            <div class="menu-row"><span class="menu-name">Talíř s rýží a masem</span></div>
+            <p class="menu-desc">Mix maso, salát, zelí, omáčka, rýže</p>
+            <div class="menu-sizes"><span class="size-badge">Malý: 230 Kč</span><span class="size-badge">Velký: 260 Kč</span></div>
+          </div>
+          <div class="menu-item">
+            <div class="menu-row"><span class="menu-name">Talíř nudle s masem</span></div>
+            <p class="menu-desc">Mix maso, salát, zelí, omáčka, nudle</p>
+            <div class="menu-sizes"><span class="size-badge">Malý: 230 Kč</span><span class="size-badge">Velký: 260 Kč</span></div>
+          </div>
+        </div>
+      </div>
+
+      <!-- VEGETARIÁNSKÉ -->
+      <div class="menu-category">
+        <div class="cat-label"><span class="cat-icon">🥗</span>Vegetariánské</div>
+        <div class="menu-grid">
+          <div class="menu-item"><div class="menu-row"><span class="menu-name">Falafel yufka</span><span class="menu-price">190 Kč</span></div><p class="menu-desc">Placka, cizrnové kuličky, salát, zelenina, omáčka</p></div>
+          <div class="menu-item"><div class="menu-row"><span class="menu-name">Falafel talíř</span><span class="menu-price">210 Kč</span></div><p class="menu-desc">Kuličky, salát, zelí, omáčka, turecký chléb</p></div>
+          <div class="menu-item"><div class="menu-row"><span class="menu-name">Halloumi yufka</span><span class="menu-price">210 Kč</span></div><p class="menu-desc">Domácí placka, grilovaný sýr, salát, zelí, omáčka</p></div>
+          <div class="menu-item"><div class="menu-row"><span class="menu-name">Halloumi talíř</span><span class="menu-price">230 Kč</span></div><p class="menu-desc">Sýr, salát, zelí, omáčka, turecký chléb</p></div>
+          <div class="menu-item"><div class="menu-row"><span class="menu-name">Döner vegetariánský</span><span class="menu-price">190 Kč</span></div><p class="menu-desc">Zelí, ovčí sýr, těstoviny, feferonky, olivy, omáčka</p></div>
+          <div class="menu-item"><div class="menu-row"><span class="menu-name">Durum vegetariánský</span><span class="menu-price">190 Kč</span></div><p class="menu-desc">Salát, kukuřice, zelí, ovčí sýr, těstoviny, feferonky, olivy, omáčka</p></div>
+          <div class="menu-item"><div class="menu-row"><span class="menu-name">Smažený sýr v bulce</span><span class="menu-price">190 Kč</span></div><p class="menu-desc">Smažený sýr, salát, zelí, omáčka</p></div>
+        </div>
+      </div>
+
+      <!-- SALÁTY V MISCE -->
+      <div class="menu-category">
+        <div class="cat-label"><span class="cat-icon">🥙</span>Saláty v misce</div>
+        <div class="menu-grid">
+          <div class="menu-item"><div class="menu-row"><span class="menu-name">Kuřecí salát</span><span class="menu-price">200 Kč</span></div><p class="menu-desc">Salát, zelí, kuřecí maso, omáčka</p></div>
+          <div class="menu-item"><div class="menu-row"><span class="menu-name">Salát adil</span><span class="menu-price">200 Kč</span></div><p class="menu-desc">Ledový salát, zelí, kuřecí maso, ananas, ovčí sýr, omáčka</p></div>
+          <div class="menu-item"><div class="menu-row"><span class="menu-name">Míchaný salát</span><span class="menu-price">180 Kč</span></div><p class="menu-desc">Od každého trochu + ananas, ovčí sýr, omáčka</p></div>
+          <div class="menu-item"><div class="menu-row"><span class="menu-name">Tuňákový salát</span><span class="menu-price">200 Kč</span></div><p class="menu-desc">Ledový salát, cibule, tuňák, citron, omáčka</p></div>
+          <div class="menu-item"><div class="menu-row"><span class="menu-name">Těstovinový salát</span><span class="menu-price">190 Kč</span></div><p class="menu-desc">Míchaná zelenina, těstoviny, ovčí sýr, omáčka</p></div>
+          <div class="menu-item"><div class="menu-row"><span class="menu-name">Těstovinový salát adil</span><span class="menu-price">210 Kč</span></div><p class="menu-desc">Míchaná zelenina, mix maso, těstoviny, omáčka</p></div>
+        </div>
+      </div>
+
+      <!-- KEBAB BOX -->
+      <div class="menu-category">
+        <div class="cat-label"><span class="cat-icon">📦</span>Kebab Box</div>
+        <div class="menu-grid">
+          <div class="menu-item"><div class="menu-row"><span class="menu-name">Kebab box adil</span><span class="menu-price">160 Kč</span></div><p class="menu-desc">Extra porce mix masa, omáčka, hranolky</p></div>
+          <div class="menu-item"><div class="menu-row"><span class="menu-name">Mega box</span><span class="menu-price">160 Kč</span></div><p class="menu-desc">Extra porce mix masa, salát, zelí, omáčka, hranolky</p></div>
+          <div class="menu-item"><div class="menu-row"><span class="menu-name">Nugget box</span><span class="menu-price">160 Kč</span></div><p class="menu-desc">5ks kuřecí nugety, omáčka, hranolky</p></div>
+          <div class="menu-item"><div class="menu-row"><span class="menu-name">Nugget box s kroketami</span><span class="menu-price">170 Kč</span></div><p class="menu-desc">5ks nugety, omáčka, krokety</p></div>
+          <div class="menu-item"><div class="menu-row"><span class="menu-name">Nudle box s masem</span><span class="menu-price">160 Kč</span></div><p class="menu-desc">Mix maso, salát, zelí, omáčka, nudle</p></div>
+          <div class="menu-item"><div class="menu-row"><span class="menu-name">Strips box</span><span class="menu-price">160 Kč</span></div><p class="menu-desc">4ks kuřecí stripsy, salát, zelí, omáčka, hranolky</p></div>
+        </div>
+      </div>
+
+      <!-- PŘÍLOHY & NÁPOJE -->
+      <div class="menu-category">
+        <div class="cat-label"><span class="cat-icon">🍟</span>Přílohy</div>
+        <div class="extras-grid">
+          <div class="extra-item"><span class="extra-name">Velké hranolky</span><span class="extra-price">100 Kč</span></div>
+          <div class="extra-item"><span class="extra-name">Malé hranolky</span><span class="extra-price">75 Kč</span></div>
+        </div>
+      </div>
+
+      <div class="menu-category">
+        <div class="cat-label"><span class="cat-icon">🥤</span>Nápoje</div>
+        <div class="extras-grid">
+          <div class="extra-item"><span class="extra-name">Pepsi 0,33l plech</span><span class="extra-price">45 Kč</span></div>
+          <div class="extra-item"><span class="extra-name">Pepsi Zero 0,33l plech</span><span class="extra-price">45 Kč</span></div>
+          <div class="extra-item"><span class="extra-name">Lipton Ice Tea 0,33l plech</span><span class="extra-price">45 Kč</span></div>
+          <div class="extra-item"><span class="extra-name">Pepsi 0,5l pet</span><span class="extra-price">55 Kč</span></div>
+          <div class="extra-item"><span class="extra-name">Pepsi Zero 0,5l pet</span><span class="extra-price">55 Kč</span></div>
+          <div class="extra-item"><span class="extra-name">Pepsi Zero Mango 0,5l</span><span class="extra-price">55 Kč</span></div>
+          <div class="extra-item"><span class="extra-name">Lipton Ice Tea Green 0,5l</span><span class="extra-price">55 Kč</span></div>
+          <div class="extra-item"><span class="extra-name">Lipton Ice Tea Peach 0,5l</span><span class="extra-price">55 Kč</span></div>
+          <div class="extra-item"><span class="extra-name">Lipton Ice Tea Lemon 0,5l</span><span class="extra-price">55 Kč</span></div>
+          <div class="extra-item"><span class="extra-name">Toma Juice Broskev 0,33l</span><span class="extra-price">50 Kč</span></div>
+        </div>
+      </div>
+
+    </div>
+  </section>
+
+  <section class="info" id="info">
+    <div class="info-inner">
+      <div class="info-block">
+        <h3>Otevírací doba</h3>
+        <div class="hours-row"><span class="hours-day">Pondělí – Pátek</span><span>10:00 – 20:00</span></div>
+        <div class="hours-row"><span class="hours-day">Sobota</span><span class="closed">Zavřeno</span></div>
+        <div class="hours-row"><span class="hours-day">Neděle</span><span class="closed">Zavřeno</span></div>
+      </div>
+      <div class="info-block">
+        <h3>Kde nás najdete</h3>
+        <a href="tel:777444681" class="contact-line">
+          <div class="contact-icon"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="#d4a017" stroke-width="1.5"><path d="M22 16.92v3a2 2 0 01-2.18 2 19.79 19.79 0 01-8.63-3.07A19.5 19.5 0 013.07 9.81 19.79 19.79 0 01.01 1.18 2 2 0 012 0h3a2 2 0 012 1.72c.127.96.361 1.903.7 2.81a2 2 0 01-.45 2.11L6.91 7.91a16 16 0 006.07 6.07l1.27-1.27a2 2 0 012.11-.45c.907.339 1.85.573 2.81.7A2 2 0 0122 16.92z"/></svg></div>
+          777 444 681
+        </a>
+        <a href="https://maps.google.com/?q=Mendlovo+náměstí+22/13,+603+00+Brno" target="_blank" class="contact-line">
+          <div class="contact-icon"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="#d4a017" stroke-width="1.5"><path d="M21 10c0 7-9 13-9 13S3 17 3 10a9 9 0 0118 0z"/><circle cx="12" cy="10" r="3"/></svg></div>
+          Mendlovo nám. 22/13, Brno-střed
+        </a>
+        <a href="https://maps.google.com/?q=Mendlovo+náměstí+22/13,+603+00+Brno" target="_blank" class="contact-line">
+          <div class="contact-icon"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="#d4a017" stroke-width="1.5"><circle cx="12" cy="12" r="10"/><path d="M12 8v4l3 3"/></svg></div>
+          Zobrazit na mapě →
+        </a>
+      </div>
+    </div>
+  </section>
+
+  <footer>
+    <div class="footer-logo">Adil Kebab</div>
+    <div class="footer-copy">© 2026 · Mendlovo nám. 22/13, Brno</div>
+  </footer>
+
+  <script>
+    function toggleMenu(btn) {
+      btn.classList.toggle('open');
+      const content = document.querySelector('.menu-content');
+      content.classList.toggle('visible');
+      if (content.classList.contains('visible')) {
+        btn.innerHTML = '🌯 Skrýt menu <span class="arrow" style="transform:rotate(180deg);display:inline-block">▼</span>';
+      } else {
+        btn.innerHTML = '🌯 Zobrazit menu <span class="arrow">▼</span>';
+      }
+    }
+  </script>
+
+</body>
+</html>
